@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <h1>Academic Readiness Prediction System</h1>
+            <p>Prediction Result</p>
+        </div>
+
+        <!-- Student Info -->
+        <div class="section">
+            <h2>Student Information</h2>
+            <div class="result-info">
+                <div class="info-box">
+                    <span class="info-label">Student Name</span>
+                    <span class="info-value">{{ name }}</span>
+                </div>
+                <div class="info-box">
+                    <span class="info-label">Roll Number</span>
+                    <span class="info-value">{{ roll }}</span>
+                </div>
+                <div class="info-box">
+                    <span class="info-label">Manual Readiness Score</span>
+                    <span class="info-value">{{ manual_score }} / 100</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Prediction Result -->
+        <div class="section">
+            <h2>ML Prediction</h2>
+            <div class="prediction-box {{ prediction_class }}">
+                <span class="prediction-icon">{{ prediction_icon }}</span>
+                <span class="prediction-text">{{ prediction }}</span>
+            </div>
+        </div>
+
+        <!-- Confidence Breakdown -->
+        <div class="section">
+            <h2>Confidence Breakdown</h2>
+
+            <div class="confidence-row">
+                <span class="conf-label">At Risk</span>
+                <div class="conf-bar-bg">
+                    <div class="conf-bar red" style="width: {{ at_risk }}%"></div>
+                </div>
+                <span class="conf-percent">{{ at_risk }}%</span>
+            </div>
+
+            <div class="confidence-row">
+                <span class="conf-label">Medium</span>
+                <div class="conf-bar-bg">
+                    <div class="conf-bar yellow" style="width: {{ medium }}%"></div>
+                </div>
+                <span class="conf-percent">{{ medium }}%</span>
+            </div>
+
+            <div class="confidence-row">
+                <span class="conf-label">High Ready</span>
+                <div class="conf-bar-bg">
+                    <div class="conf-bar green" style="width: {{ high_ready }}%"></div>
+                </div>
+                <span class="conf-percent">{{ high_ready }}%</span>
+            </div>
+        </div>
+
+        <!-- Back Button -->
+        <a href="/" class="back-btn">Predict Another Student</a>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Readiness Prediction System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <h1>Academic Readiness Prediction System</h1>
+            <p>Enter student details to predict academic readiness</p>
+        </div>
+
+        <!-- Form -->
+        <form action="/predict" method="POST">
+
+            <!-- Student Identity -->
+            <div class="section">
+                <h2>Student Information</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Student Name</label>
+                        <input type="text" name="name" placeholder="Enter student name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Roll Number</label>
+                        <input type="text" name="roll" placeholder="Enter roll number" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manual Formula Inputs -->
+            <div class="section">
+                <h2>Academic Details (0 - 100)</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Attendance %</label>
+                        <input type="number" name="attendance" min="0" max="100" placeholder="e.g. 85" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Assessment Average %</label>
+                        <input type="number" name="assessment_avg" min="0" max="100" placeholder="e.g. 70" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Assignment Average %</label>
+                        <input type="number" name="assignment_avg" min="0" max="100" placeholder="e.g. 75" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Assignment Completion %</label>
+                        <input type="number" name="assignment_completion" min="0" max="100" placeholder="e.g. 90" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>LMS Engagement %</label>
+                        <input type="number" name="lms_engagement" min="0" max="100" placeholder="e.g. 80" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Practice Attempts %</label>
+                        <input type="number" name="practice_attempts" min="0" max="100" placeholder="e.g. 65" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Practice Accuracy %</label>
+                        <input type="number" name="practice_accuracy" min="0" max="100" placeholder="e.g. 70" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Previous GPA %</label>
+                        <input type="number" name="previous_gpa" min="0" max="100" placeholder="e.g. 72" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Remedial Classes %</label>
+                        <input type="number" name="remedial" min="0" max="100" placeholder="e.g. 50" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Late Assignments %</label>
+                        <input type="number" name="late_assignments" min="0" max="100" placeholder="e.g. 10" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Missed Assessments %</label>
+                        <input type="number" name="missed_assessments" min="0" max="100" placeholder="e.g. 5" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Total Absences (number)</label>
+                        <input type="number" name="absences" min="0" max="93" placeholder="e.g. 4" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ML Extra Inputs -->
+            <div class="section">
+                <h2>Additional Details</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Study Time (1-4 scale)</label>
+                        <input type="number" name="studytime" min="1" max="4" placeholder="1 to 4" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Past Failures (number)</label>
+                        <input type="number" name="failures" min="0" max="10" placeholder="e.g. 0" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Term 1 Grade (0-20)</label>
+                        <input type="number" name="G1" min="0" max="20" placeholder="e.g. 14" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Term 2 Grade (0-20)</label>
+                        <input type="number" name="G2" min="0" max="20" placeholder="e.g. 15" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Mother Education (0-4)</label>
+                        <input type="number" name="Medu" min="0" max="4" placeholder="0 to 4" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Father Education (0-4)</label>
+                        <input type="number" name="Fedu" min="0" max="4" placeholder="0 to 4" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Health Status (1-5)</label>
+                        <input type="number" name="health" min="1" max="5" placeholder="1 to 5" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Go Out Frequency (1-5)</label>
+                        <input type="number" name="goout" min="1" max="5" placeholder="1 to 5" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Weekday Alcohol (1-5)</label>
+                        <input type="number" name="Dalc" min="1" max="5" placeholder="1 to 5" required>
+                    </div>
+                    <div class="form-group">
+                        <!-- empty for layout balance -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="predict-btn">Predict Now</button>
+
+        </form>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+DateTime,Student Name,Roll Number,Manual Score,Prediction,At Risk %,Medium %,High Ready %
+2026-04-30 01:00,taksa,24,28.9,MEDIUM,26.0,43.0,31.0
+2026-04-30 22:54,rt,t,65.65,AT RISK,83.0,14.0,3.0
+2026-04-30 22:57,1,1,9.85,AT RISK,80.0,20.0,0.0
+2026-05-01 12:39,ta,234,32.2,AT RISK,80.0,20.0,0.0
+2026-05-04 17:40,taksa yadav,23,76.05,HIGH READY,0.0,25.0,75.0
